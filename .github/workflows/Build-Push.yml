@@ -46,5 +46,5 @@ jobs:
       run: |
         docker run -d --name smoke -p 8080:8080 "${{ env.IMAGE }}:${{ env.RELEASE_VERSION }}"
         sleep 5
-        curl -sf http://localhost:8080/ | grep -q "Framework: .NET 10" || (docker logs smoke && exit 1)
+        curl -sf http://localhost:8080/ | grep -q "Framework: .NET 11" || (docker logs smoke && exit 1)
         docker rm -f smoke
